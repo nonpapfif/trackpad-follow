@@ -20,11 +20,20 @@ How it works:
 
 - Two Macs on macOS 14 or later, Apple silicon. Tested on macOS 26 with Magic Trackpad fw 3.1.9.
 - A USB KVM switch. The trackpad must be paired with the Mac you install on first.
-- Command Line Tools on the Mac that builds (`xcode-select --install`).
+- To build from source: Command Line Tools (`xcode-select --install`).
 
 ## Install
 
-On the first Mac:
+Prebuilt (no build tools), on the first Mac:
+
+```sh
+cd "$(mktemp -d)" && curl -fsSLO https://github.com/nonpapfif/trackpad-follow/releases/latest/download/trackpad-follow.zip && ditto -x -k trackpad-follow.zip . && trackpad-follow/install.sh
+```
+
+`curl` keeps the files free of the quarantine flag; a zip downloaded in a browser needs
+`xattr -dr com.apple.quarantine trackpad-follow` after unzipping, because the app is ad-hoc signed.
+
+Or from source:
 
 ```sh
 git clone https://github.com/nonpapfif/trackpad-follow.git
