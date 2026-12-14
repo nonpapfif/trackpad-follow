@@ -89,3 +89,7 @@ Mac without clicks.
 
 No state beyond the macOS Bluetooth pairing record. If the trackpad ends up on neither Mac, switch the
 KVM away and back, or pair it in System Settings > Bluetooth.
+
+## License
+
+The Unlicense (public domain). Use it however you like.
