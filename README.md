@@ -91,7 +91,7 @@ Repeat: switch the KVM away and back, then `tail ~/Library/Logs/trackpad-follow.
 
 ## Status
 
-See [STATUS.md](STATUS.md).
+Works on both Macs. Not yet verified: sleep/wake.
 
 ## Recovery
 
