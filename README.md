@@ -91,8 +91,7 @@ Repeat: switch the KVM away and back, then `tail ~/Library/Logs/trackpad-follow.
 
 ## Status
 
-Active. Not yet verified: sleep/wake. Next: confirm the trackpad comes back after wake on the KVM's
-Mac without clicks.
+See [STATUS.md](STATUS.md).
 
 ## Recovery
 
