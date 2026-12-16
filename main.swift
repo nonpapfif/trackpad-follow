@@ -64,6 +64,7 @@ final class Follow: NSObject, IOBluetoothDevicePairDelegate {
     var next = Date()
     var pair: IOBluetoothDevicePair?
     var check: Timer?
+    var gap: TimeInterval { Date().timeIntervalSince(since) > 60 ? 30 : 2 }
 
     func sync() {
         check?.invalidate()
@@ -84,8 +85,9 @@ final class Follow: NSObject, IOBluetoothDevicePairDelegate {
         want = false
         pair?.stop()
         pair = nil
-        guard device.isPaired() else { return log("inactive") }
+        guard device.isPaired() || device.isConnected() else { return log("inactive") }
         let start = Date()
+        device.closeConnection()
         device.perform(Selector(("remove")))
         log(String(format: "inactive, released in %.2f s", Date().timeIntervalSince(start)))
     }
@@ -104,10 +106,6 @@ final class Follow: NSObject, IOBluetoothDevicePairDelegate {
             pair = nil
             log("pairing timed out")
         }
-        if elapsed > 60 {
-            want = false
-            return log("gave up")
-        }
         if device.isPaired() {
             device.perform(Selector(("remove")))
             next = Date() + 3
@@ -121,7 +119,7 @@ final class Follow: NSObject, IOBluetoothDevicePairDelegate {
         next = Date() + 15
         if result != kIOReturnSuccess {
             pair = nil
-            next = Date() + 2
+            next = Date() + gap
         }
     }
 
@@ -137,7 +135,7 @@ final class Follow: NSObject, IOBluetoothDevicePairDelegate {
         if error == kIOReturnSuccess && !device.isConnected() {
             log("connect \(hex(device.openConnection()))")
         }
-        next = Date() + (error == kIOReturnSuccess ? 10 : 2)
+        next = Date() + (error == kIOReturnSuccess ? 10 : gap)
     }
 }
 
