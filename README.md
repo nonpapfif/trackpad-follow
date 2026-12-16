@@ -11,9 +11,9 @@ between Macs. Re-pairing does, and pairing through `IOBluetoothDevicePair` from 
 How it works:
 
 - The agent watches one USB device that moves with the KVM (best: the dock or hub right behind it).
-- Device gone (re-checked after 1 s): unpair the trackpad.
-- Device present: remove a stale pairing, pair, retry every 2 s for up to 60 s while the other Mac
-  still holds it, and log the time until the trackpad's HID service (`AppleMultitouchDevice` with
+- Device gone (re-checked after 1 s): disconnect and unpair the trackpad.
+- Device present: remove a stale pairing, pair, retry every 2 s for 60 s while the other Mac
+  still holds it, then every 30 s while the device stays, and log the time until the trackpad's HID service (`AppleMultitouchDevice` with
   `SerialNumber` = address) appears.
 
 ## Requirements
